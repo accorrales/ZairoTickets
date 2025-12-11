@@ -1,0 +1,228 @@
+﻿@model List<Zairo.Application.DTOs.Events.TierListDto>
+@using Zairo.Application.Entities.Events
+
+@{
+    ViewData["Title"] = "Tiers";
+    var eventoId = (Guid)ViewBag.EventoId;
+    var total = Model?.Count ?? 0;
+    var abiertos = Model?.Count(t => t.Estado == TierEstado.Abierto) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Tiers del evento
+        </h1>
+        <p class="text-muted small mb-0">
+            Administra los diferentes niveles de entradas, su precio, cupo y estado de venta.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @abiertos abiertos · @total tiers
+        </span>
+
+        <a class="btn btn-sm btn-outline-light"
+           asp-controller="Events"
+           asp-action="Edit"
+           asp-route-id="@eventoId">
+            Volver al evento
+        </a>
+
+        <a class="btn btn-zairo btn-sm"
+           asp-action="Create"
+           asp-route-eventoId="@eventoId">
+            Nuevo tier
+        </a>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center py-5">
+        <p class="h5 text-muted mb-1">No hay tiers configurados.</p>
+        <p class="text-muted small mb-3">
+            Crea al menos un tier para poder vender entradas en este evento.
+        </p>
+        <a class="btn btn-zairo btn-sm"
+           asp-action="Create"
+           asp-route-eventoId="@eventoId">
+            Crear primer tier
+        </a>
+    </div>
+}
+else
+{
+    <div class="card admin-list-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 dashboard-table">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Orden</th>
+                            <th>Nombre</th>
+                            <th class="text-end">Precio</th>
+                            <th class="text-center">Cupo / Vendidos</th>
+                            <th class="text-center">Estado</th>
+                            <th>Abre</th>
+                            <th>Cierra</th>
+                            <th class="text-end" style="width:230px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.OrderBy(x => x.Orden))
+                        {
+                            var soldOut = t.Vendidos >= t.Cupo && t.Cupo > 0;
+
+                            string EstadoClass(TierEstado estado)
+                            {
+                                return estado switch
+                                {
+                                    TierEstado.Abierto => "tier-open",
+                                    TierEstado.Cerrado => "tier-closed",
+                                    TierEstado.Agotado => "tier-soldout",
+                                    _ => "tier-closed"
+                                };
+                            }
+
+                            <tr>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-dark bg-opacity-75 extra-small">
+                                        @t.Orden
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <div class="fw-semibold">@t.Nombre</div>
+                                    <div class="extra-small text-muted">
+                                        ID: @t.Id
+                                    </div>
+                                </td>
+                                <td class="align-middle text-end">
+                                    <span class="extra-small">
+                                        ₡ @t.Precio.ToString("N2")
+                                    </span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-secondary bg-opacity-75 extra-small">
+                                        @t.Vendidos / @t.Cupo
+                                    </span>
+                                    @if (soldOut)
+                                    {
+                                        <div class="extra-small text-warning">
+                                            Agotado por cupo
+                                        </div>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge status-badge @EstadoClass(t.Estado)">
+                                        @t.Estado
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    @if (t.Abre is null)
+                                    {
+                                        <span class="extra-small text-muted">-</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="extra-small text-muted d-block">
+                                            @t.Abre.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                                        </span>
+                                        <span class="extra-small">
+                                            @t.Abre.Value.ToLocalTime().ToString("HH\\:mm")
+                                        </span>
+                                    }
+                                </td>
+                                <td class="align-middle">
+                                    @if (t.Cierra is null)
+                                    {
+                                        <span class="extra-small text-muted">-</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="extra-small text-muted d-block">
+                                            @t.Cierra.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                                        </span>
+                                        <span class="extra-small">
+                                            @t.Cierra.Value.ToLocalTime().ToString("HH\\:mm")
+                                        </span>
+                                    }
+                                </td>
+                                <td class="align-middle text-end">
+                                    <div class="d-flex flex-wrap justify-content-end gap-1">
+                                        <a class="btn btn-outline-light btn-sm"
+                                           asp-action="Edit"
+                                           asp-route-id="@t.Id">
+                                            Editar
+                                        </a>
+
+                                        @* Abrir/Cerrar según estado *@
+                                        @if (t.Estado == TierEstado.Cerrado)
+                                        {
+                                            <form asp-action="Open"
+                                                  asp-route-id="@t.Id"
+                                                  asp-route-eventoId="@eventoId"
+                                                  method="post"
+                                                  class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-success btn-sm" type="submit">
+                                                    Abrir
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (t.Estado == TierEstado.Abierto)
+                                        {
+                                            <form asp-action="Close"
+                                                  asp-route-id="@t.Id"
+                                                  asp-route-eventoId="@eventoId"
+                                                  method="post"
+                                                  class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-warning btn-sm" type="submit">
+                                                    Cerrar
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @* “Agotar” solo si Vendidos == Cupo y aún no está marcado *@
+                                        @if (t.Vendidos == t.Cupo && t.Estado != TierEstado.Agotado)
+                                        {
+                                            <form asp-action="MarkSoldOut"
+                                                  asp-route-id="@t.Id"
+                                                  asp-route-eventoId="@eventoId"
+                                                  method="post"
+                                                  class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-dark btn-sm" type="submit">
+                                                    Marcar agotado
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@t.Id"
+                                              asp-route-eventoId="@eventoId"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-danger btn-sm"
+                                                    type="submit"
+                                                    onclick="return confirm('¿Eliminar este tier?');"
+                                                    @(t.Vendidos > 0 ? "disabled" : null)>
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

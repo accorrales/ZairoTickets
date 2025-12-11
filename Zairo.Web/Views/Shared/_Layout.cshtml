@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Zairo.Web</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Zairo.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="@ViewData["BodyClass"]">
+    @{
+        var isAuthPage = (ViewData["BodyClass"] as string) == "auth-page";
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-zairo shadow-sm @(isAuthPage ? "mb-0" : "mb-3")">
+            <div class="container-fluid">
+                <!-- BRAND -->
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="fw-bold text-uppercase">ZAIRO</span>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span class="badge bg-zairo ms-2">Admin</span>
+                    }
+                </a>
+
+                <!-- TOGGLER -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- CONTENIDO -->
+                <div class="collapse navbar-collapse d-lg-flex justify-content-between" id="mainNavbar">
+                    <!-- IZQUIERDA: MENÚ PRINCIPAL -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <!-- SOPORTE -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Soporte
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-zairo">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="SupportTickets" asp-action="Index">
+                                        Mis tickets
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="SupportTickets" asp-action="Create">
+                                        Nuevo ticket
+                                    </a>
+                                </li>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="SupportTickets" asp-action="All">
+                                            Todos los tickets
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="SupportCategories" asp-action="Index">
+                                            Categorías de soporte
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Events" asp-action="Index">
+                                            Eventos
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+
+                        <!-- MENÚ TÉCNICO -->
+                        @if (User.IsInRole("Tecnico") || User.IsInRole("Tech"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Assignments" asp-action="Mine">
+                                    Mis asignaciones
+                                </a>
+                            </li>
+                        }
+
+                        <!-- MENÚ ADMIN -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    Admin
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-zairo">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">
+                                            Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Assignments" asp-action="Admin">
+                                            Asignaciones
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Users" asp-action="Index">
+                                            Usuarios
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- DERECHA: NOTIFICACIONES + LOGIN -->
+                    <div class="d-flex align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    @await Component.InvokeAsync("NotificationsCount")
+                                </li>
+                            </ul>
+                        }
+
+                        <!-- _LoginPartial ya trae su propio <ul class="navbar-nav"> -->
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="@(ViewData["BodyClass"] as string == "auth-page" ? "container-fluid px-0" : "container")">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="zairo-footer mt-auto">
+        <div class="container py-3 py-md-3">
+            <div class="row align-items-center gy-2">
+                <!-- Marca + descripción -->
+                <div class="col-md-4 text-center text-md-start">
+                    <div class="footer-brand">ZAIRO</div>
+                    <div class="footer-sub small">
+                        Panel interno para gestión de eventos, tickets y soporte.
+                    </div>
+                </div>
+
+                <!-- Links rápidos -->
+                <div class="col-md-4 d-flex justify-content-center">
+                    <ul class="footer-links list-inline mb-0 small">
+                        <li class="list-inline-item">
+                            <a asp-controller="Events" asp-action="Index">Eventos</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a asp-controller="SupportTickets" asp-action="Index">Soporte</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="list-inline-item">
+                                <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                            </li>
+                        }
+                        <li class="list-inline-item">
+                            <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Copyright -->
+                <div class="col-md-4 text-center text-md-end small text-muted">
+                    &copy; @DateTime.Now.Year ZAIRO · Panel interno
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,256 @@
+﻿@model Zairo.Application.DTOs.Support.AdminDashboardDto
+
+@{
+    ViewData["Title"] = "Dashboard Admin";
+
+    var totalTicketsEstado = Model.PorEstado?.Sum(x => x.Cantidad) ?? 0;
+}
+
+<div class="dashboard-header d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Dashboard de soporte
+        </h1>
+        <p class="text-muted small mb-0">
+            Visión general de la calidad de soporte, SLA y desempeño de técnicos.
+        </p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 mt-2 mt-sm-0">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @totalTicketsEstado ticket@(totalTicketsEstado == 1 ? "" : "s") en los últimos estados
+        </span>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+<!-- KPIs principales -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card dashboard-kpi-card kpi-rating">
+            <div class="card-body">
+                <div class="text-muted extra-small text-uppercase mb-1">Promedio valoraciones</div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <div class="display-6 fw-semibold text-light">
+                        @Model.PromedioValoraciones.ToString("0.0")
+                    </div>
+                    <span class="badge rounded-pill bg-zairo text-dark fw-semibold">
+                        / 5.0
+                    </span>
+                </div>
+                <div class="kpi-subtext">
+                    Satisfacción general de los tickets resueltos.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-kpi-card kpi-sla">
+            <div class="card-body">
+                <div class="text-muted extra-small text-uppercase mb-1">SLA respuesta OK</div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <div class="display-6 fw-semibold text-light">
+                        @Model.SlaRespOkPct.ToString("0.0")%
+                    </div>
+                </div>
+                <div class="kpi-subtext">
+                    Tickets respondidos dentro del tiempo comprometido.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-kpi-card kpi-sla">
+            <div class="card-body">
+                <div class="text-muted extra-small text-uppercase mb-1">SLA resolución OK</div>
+                <div class="d-flex align-items-baseline gap-2">
+                    <div class="display-6 fw-semibold text-light">
+                        @Model.SlaResOkPct.ToString("0.0")%
+                    </div>
+                </div>
+                <div class="kpi-subtext">
+                    Tickets resueltos dentro del tiempo límite de resolución.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Tickets por estado -->
+    <div class="col-lg-6">
+        <div class="card dashboard-card">
+            <div class="card-header dashboard-card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="section-title">Tickets por estado</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0 dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th class="text-end">Cantidad</th>
+                                <th class="text-end">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.PorEstado is { Count: > 0 })
+                            {
+                                foreach (var s in Model.PorEstado)
+                                {
+                                    var pct = totalTicketsEstado > 0 ? (s.Cantidad * 100.0 / totalTicketsEstado) : 0;
+                                    <tr>
+                                        <td>@s.Estado</td>
+                                        <td class="text-end">@s.Cantidad</td>
+                                        <td class="text-end text-muted small">@pct.ToString("0.0")%</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-muted small text-center py-3">
+                                        No hay datos de estados disponibles.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tickets por mes -->
+    <div class="col-lg-6">
+        <div class="card dashboard-card">
+            <div class="card-header dashboard-card-header">
+                <span class="section-title">Tickets creados por mes (últimos 12)</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0 dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th class="text-end">Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.CreadosPorMes is { Count: > 0 })
+                            {
+                                @foreach (var m in Model.CreadosPorMes.OrderBy(x => x.Year).ThenBy(x => x.Month))
+                                {
+                                    <tr>
+                                        <td>@($"{m.Year}-{m.Month:00}")</td>
+                                        <td class="text-end">@m.Cantidad</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="2" class="text-muted small text-center py-3">
+                                        No hay datos de creación por mes.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranking de técnicos -->
+    <div class="col-lg-8">
+        <div class="card dashboard-card">
+            <div class="card-header dashboard-card-header">
+                <span class="section-title">Ranking de técnicos</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0 dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Técnico</th>
+                                <th class="text-end">Abiertos</th>
+                                <th class="text-end">Resueltos</th>
+                                <th class="text-end">SLA Res. OK</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RankingTecnicos is { Count: > 0 })
+                            {
+                                @foreach (var t in Model.RankingTecnicos)
+                                {
+                                    <tr>
+                                        <td>@t.Nombre</td>
+                                        <td class="text-end">@t.Abiertos</td>
+                                        <td class="text-end">@t.Resueltos</td>
+                                        <td class="text-end">@t.SlaResolucionOkPct.ToString("0.0")%</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-muted small text-center py-3">
+                                        No hay datos de ranking disponibles.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categorías con más incumplimientos -->
+    <div class="col-lg-4">
+        <div class="card dashboard-card">
+            <div class="card-header dashboard-card-header">
+                <span class="section-title">Categorías con más incumplimientos</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0 dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th class="text-end">Incumplimientos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.CategoriasConMasIncumplimientos is { Count: > 0 })
+                            {
+                                @foreach (var c in Model.CategoriasConMasIncumplimientos)
+                                {
+                                    <tr>
+                                        <td>@c.Estado</td> @* asumo que aquí viene el nombre de categoría *@
+                                        <td class="text-end">@c.Cantidad</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="2" class="text-muted small text-center py-3">
+                                        No hay datos de incumplimientos por categoría.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,120 @@
+﻿@model List<Zairo.Application.DTOs.Support.SupportCategoryListDto>
+
+@{
+    ViewData["Title"] = "Categorías de soporte";
+
+    var total = Model?.Count ?? 0;
+    var activas = Model?.Count(c => c.Activo) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Categorías de soporte
+        </h1>
+        <p class="text-muted small mb-0">
+            Agrupa los tickets por tipo de solicitud y asigna SLAs específicos si es necesario.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @activas/@total activas
+        </span>
+
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Nueva categoría
+        </a>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty-state text-center py-5">
+        <p class="h5 text-muted mb-1">No hay categorías configuradas.</p>
+        <p class="text-muted small mb-3">
+            Crea al menos una categoría para organizar los tickets de soporte.
+        </p>
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Crear categoría
+        </a>
+    </div>
+}
+else
+{
+    <div class="card admin-list-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Horas resp.</th>
+                            <th class="text-center">Horas resol.</th>
+                            <th class="text-end" style="width: 190px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">@c.Nombre</div>
+                                    @if (!string.IsNullOrWhiteSpace(c.Nombre))
+                                    {
+                                        <div class="extra-small text-muted">
+                                            @c.Nombre
+                                        </div>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    @if (c.Activo)
+                                    {
+                                        <span class="badge status-badge status-active">
+                                            Activa
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge status-badge status-inactive">
+                                            Inactiva
+                                        </span>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    @(c.HorasRespuesta?.ToString() ?? "-")
+                                </td>
+                                <td class="align-middle text-center">
+                                    @(c.HorasResolucion?.ToString() ?? "-")
+                                </td>
+                                <td class="align-middle text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a class="btn btn-outline-light btn-sm"
+                                           asp-action="Edit"
+                                           asp-route-id="@c.Id">
+                                            Editar
+                                        </a>
+                                        <form class="d-inline"
+                                              asp-action="Delete"
+                                              asp-route-id="@c.Id"
+                                              method="post"
+                                              onsubmit="return confirm('¿Eliminar categoría?');">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-outline-danger btn-sm" type="submit">
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

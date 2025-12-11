@@ -1,0 +1,145 @@
+﻿@model List<Zairo.Application.DTOs.Events.EventoListDto>
+
+@{
+    ViewData["Title"] = "Eventos";
+    var total = Model?.Count ?? 0;
+    var activos = Model?.Count(e => e.Activo) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">Eventos</h1>
+        <p class="text-muted small mb-0">
+            Gestión interna de eventos ZAIRO: fechas, estado y banners.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @activos/@total activos
+        </span>
+
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Crear evento
+        </a>
+    </div>
+</div>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success py-2 px-3 mb-3">
+        @TempData["ok"]
+    </div>
+}
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty-state text-center py-5">
+        <p class="h5 text-muted mb-1">No hay eventos registrados.</p>
+        <p class="text-muted small mb-3">
+            Crea el primer evento para comenzar a vender entradas con ZAIRO.
+        </p>
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Crear evento
+        </a>
+    </div>
+}
+else
+{
+    <div class="card admin-list-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 dashboard-table table-events-list">
+                    <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Slug</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Imagen</th>
+                            <th class="text-end" style="width: 190px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">@e.Nombre</div>
+                                    <div class="extra-small text-muted">
+                                        ID: @e.Id
+                                    </div>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="extra-small text-muted d-block">
+                                        @e.FechaInicio:dd/MM/yyyy
+                                    </span>
+                                    <span class="extra-small">
+                                        @e.FechaInicio:HH\\:mm
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="extra-small text-muted d-block">
+                                        @e.FechaFin:dd/MM/yyyy
+                                    </span>
+                                    <span class="extra-small">
+                                        @e.FechaFin:HH\\:mm
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="badge bg-secondary bg-opacity-50 extra-small">
+                                        @e.Slug
+                                    </span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    @if (e.Activo)
+                                    {
+                                        <span class="badge status-badge status-active">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge status-badge status-inactive">
+                                            Inactivo
+                                        </span>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    @if (!string.IsNullOrWhiteSpace(e.ImagenUrl))
+                                    {
+                                        <img src="@e.ImagenUrl"
+                                             alt="Banner"
+                                             class="event-img-thumb-small" />
+                                    }
+                                </td>
+                                <td class="align-middle text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a class="btn btn-outline-light btn-sm"
+                                           asp-action="Edit"
+                                           asp-route-id="@e.Id">
+                                            Editar
+                                        </a>
+                                        <form asp-action="Delete"
+                                              asp-route-id="@e.Id"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-outline-danger btn-sm"
+                                                    type="submit"
+                                                    onclick="return confirm('¿Eliminar este evento?');">
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

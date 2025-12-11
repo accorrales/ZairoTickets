@@ -1,0 +1,360 @@
+﻿@model Zairo.Application.DTOs.Support.SupportTicketDetailsDto
+@using Zairo.Application.Entities.Support
+
+@{
+    ViewData["Title"] = "Detalle ticket";
+
+    bool esTecnico = (bool)(ViewBag.EsTecnico ?? false);
+    bool esAdmin = (bool)(ViewBag.EsAdmin ?? false);
+
+    // rating cargado desde el controller (ViewBag.Rating)
+    var rating = ViewBag.Rating as SupportTicketRating;
+
+    // Transiciones válidas
+    var estado = Model.Estado;
+    bool puedeEnProceso = esTecnico && estado == SupportTicketStatus.Asignado;
+    bool puedeResolver = esTecnico && estado == SupportTicketStatus.EnProceso;
+    bool puedeCerrar = (esAdmin || !esTecnico) && estado == SupportTicketStatus.Resuelto;
+
+    bool puedeValorar = !esTecnico && !esAdmin
+                        && Model.Estado == SupportTicketStatus.Cerrado
+                        && rating is null;
+
+    string SlaLabel(bool? v) =>
+        v is null ? "-" : (v.Value ? "Cumplido" : "Incumplido");
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            @Model.Titulo
+        </h1>
+        <p class="text-muted small mb-0">
+            Ticket creado el @Model.FechaCreacion.ToLocalTime().ToString("g")
+        </p>
+    </div>
+
+    <div class="text-end">
+        <div class="mb-1">
+            <span class="badge zairo-pill-badge">
+                Ticket @Model.Id
+            </span>
+        </div>
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+            <span class="badge status-badge @(estado == SupportTicketStatus.Cerrado ? "status-active" : "status-inactive")">
+                @estado
+            </span>
+            <span class="badge bg-secondary bg-opacity-75 extra-small">
+                Prioridad: @Model.Prioridad
+            </span>
+        </div>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+<!-- DATOS PRINCIPALES -->
+<div class="card zairo-form-card mb-3">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="ticket-meta-label">Categoría</div>
+                <div class="ticket-meta-value">@Model.CategoriaNombre</div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="ticket-meta-label">Creado</div>
+                <div class="ticket-meta-value">
+                    @Model.FechaCreacion.ToLocalTime().ToString("g")
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="ticket-meta-label">Estado</div>
+                <div class="ticket-meta-value">@Model.Estado</div>
+            </div>
+        </div>
+
+        <hr class="my-3" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="ticket-meta-label">SLA respuesta</div>
+                <div class="ticket-meta-value">
+                    @Model.SlaRespuestaDeadline.ToLocalTime().ToString("g")
+                    <span class="sla-pill @(Model.CumplioSlaRespuesta == true ? "sla-ok" : (Model.CumplioSlaRespuesta == false ? "sla-ko" : "sla-na"))">
+                        @SlaLabel(Model.CumplioSlaRespuesta)
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="ticket-meta-label">SLA resolución</div>
+                <div class="ticket-meta-value">
+                    @Model.SlaResolucionDeadline.ToLocalTime().ToString("g")
+                    <span class="sla-pill @(Model.CumplioSlaResolucion == true ? "sla-ok" : (Model.CumplioSlaResolucion == false ? "sla-ko" : "sla-na"))">
+                        @SlaLabel(Model.CumplioSlaResolucion)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.FechaCierre is not null)
+        {
+            <hr class="my-3" />
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="ticket-meta-label">Cerrado</div>
+                    <div class="ticket-meta-value">
+                        @Model.FechaCierre.Value.ToLocalTime().ToString("g")
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ticket-meta-label">Valoración</div>
+                    <div class="ticket-meta-value">
+                        @if (rating is null)
+                        {
+                            <span>-</span>
+                        }
+                        else
+                        {
+                            <div class="rating-wrapper">
+                                <span class="rating-score">@rating.Puntaje/5</span>
+                                <span class="rating-stars">
+                                    @{
+                                        for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= rating.Puntaje)
+                                            {
+                                                @:★
+                                            }
+                                            else
+                                            {
+                                                @:☆
+                                            }
+                                        }
+                                    }
+                                </span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(rating.Comentario))
+                            {
+                                <div class="small text-muted mt-1">
+                                    "@rating.Comentario"
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        <hr class="my-3" />
+
+        <div>
+            <div class="ticket-meta-label mb-1">Descripción</div>
+            <p class="ticket-description mb-0">
+                @Model.Descripcion
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="card admin-list-card mb-3">
+    <div class="card-header dashboard-card-header">
+        <span class="section-title">Historial</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0 dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Observación</th>
+                        <th>Adjuntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model.Historial.OrderByDescending(x => x.Fecha))
+                    {
+                        <tr>
+                            <td class="align-middle">
+                                <span class="extra-small text-muted d-block">
+                                    @h.Fecha.ToLocalTime().ToString("dd/MM/yyyy")
+                                </span>
+                                <span class="extra-small">
+                                    @h.Fecha.ToLocalTime().ToString("HH\\:mm")
+                                </span>
+                            </td>
+                            <td class="align-middle">
+                                <span class="badge bg-secondary bg-opacity-75 extra-small">
+                                    @h.Estado
+                                </span>
+                            </td>
+                            <td class="align-middle">
+                                @if (string.IsNullOrWhiteSpace(h.Observacion))
+                                {
+                                    <span class="text-muted extra-small">Sin observación</span>
+                                }
+                                else
+                                {
+                                    <div class="extra-small">
+                                        @h.Observacion
+                                    </div>
+                                }
+                            </td>
+                            <td class="align-middle">
+                                @if (h.AdjuntosUrls?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @for (int i = 0; i < h.AdjuntosUrls.Count; i++)
+                                        {
+                                            var u = h.AdjuntosUrls[i];
+                                            <a href="@u"
+                                               target="_blank"
+                                               class="badge attachment-pill">
+                                                Adj. @(i + 1)
+                                            </a>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted extra-small">-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ACCIONES DE ESTADO -->
+@if (puedeEnProceso || puedeResolver || puedeCerrar)
+{
+    <div class="card zairo-form-card mb-3">
+        <div class="card-body">
+            <h3 class="h6 text-light mb-2">Cambiar estado</h3>
+            <p class="text-muted extra-small mb-3">
+                Agrega una observación breve para dejar rastro en el historial del ticket.
+            </p>
+
+            <form method="post" asp-action="ChangeState">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="TicketId" value="@Model.Id" />
+
+                <div class="mb-2">
+                    <label class="form-label text-light">Observación (opcional)</label>
+                    <textarea class="form-control form-control-zairo" name="Observacion" rows="3"></textarea>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label text-light">
+                        Adjuntos (URLs, una por línea)
+                    </label>
+                    <textarea class="form-control form-control-zairo"
+                          name="adjuntosMultiline"
+                          rows="3"
+                          placeholder="https://.../captura.png&#10;https://.../log.txt"></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    @if (puedeEnProceso)
+                    {
+                        <button class="btn btn-warning btn-sm"
+                                type="submit"
+                                name="NuevoEstado"
+                                value="EnProceso">
+                            Marcar en proceso
+                        </button>
+                    }
+                    @if (puedeResolver)
+                    {
+                        <button class="btn btn-success btn-sm"
+                                type="submit"
+                                name="NuevoEstado"
+                                value="Resuelto">
+                            Marcar resuelto
+                        </button>
+                    }
+                    @if (puedeCerrar)
+                    {
+                        <button class="btn btn-dark btn-sm"
+                                type="submit"
+                                name="NuevoEstado"
+                                value="Cerrado"
+                                onclick="return confirm('¿Cerrar definitivamente el ticket?');">
+                            Cerrar ticket
+                        </button>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <p class="text-muted extra-small mb-3">
+        <em>No hay acciones disponibles desde tu rol para el estado actual.</em>
+    </p>
+}
+
+@if (esAdmin && Model.Estado == SupportTicketStatus.Pendiente)
+{
+    <div class="mb-3">
+        <a class="btn btn-outline-light btn-sm"
+           asp-action="Assign"
+           asp-route-id="@Model.Id">
+            Gestionar asignación
+        </a>
+    </div>
+}
+
+<!-- VALORACIÓN (solo cliente) -->
+@if (puedeValorar)
+{
+    <div class="card zairo-form-card mb-3">
+        <div class="card-body">
+            <h3 class="h6 text-light mb-2">Valorar servicio</h3>
+            <p class="text-muted extra-small mb-3">
+                Tu opinión nos ayuda a mejorar la calidad del soporte.
+            </p>
+
+            <form method="post" asp-action="Rate">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="TicketId" value="@Model.Id" />
+
+                <div class="mb-2">
+                    <label class="form-label text-light">Puntaje (1 a 5)</label>
+                    <select class="form-select form-control-zairo" name="Puntaje">
+                        <option value="5">5 - Excelente</option>
+                        <option value="4">4 - Muy bueno</option>
+                        <option value="3">3 - Bueno</option>
+                        <option value="2">2 - Regular</option>
+                        <option value="1">1 - Malo</option>
+                    </select>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label text-light">Comentario (opcional)</label>
+                    <textarea class="form-control form-control-zairo"
+                          name="Comentario"
+                          rows="3"
+                          maxlength="1000"></textarea>
+                </div>
+
+                <button class="btn btn-zairo btn-sm" type="submit">
+                    Enviar valoración
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="mt-2">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        ← Volver a mis tickets
+    </a>
+</div>

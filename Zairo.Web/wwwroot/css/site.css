@@ -1,0 +1,992 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* NAVBAR ZAIRO */
+
+.navbar-zairo {
+    background: radial-gradient(circle at top left, #4c1d95 0%, #111827 45%, #020617 100%);
+}
+
+    .navbar-zairo .navbar-brand {
+        font-weight: 700;
+        letter-spacing: .18em;
+        font-size: 0.95rem;
+        color: #e5e7ff;
+    }
+
+        .navbar-zairo .navbar-brand:hover {
+            color: #ffffff;
+        }
+
+.bg-zairo {
+    background: linear-gradient(135deg, #22c55e, #a855f7);
+    color: #020617;
+}
+
+/* Links del nav */
+.navbar-zairo .nav-link {
+    color: #cbd5f5;
+    padding-inline: 0.9rem;
+    border-radius: 0.6rem;
+    transition: background-color .2s ease, color .2s ease, transform .12s ease;
+}
+
+    .navbar-zairo .nav-link:hover,
+    .navbar-zairo .nav-link:focus {
+        color: #f9fafb;
+        background-color: rgba(148, 163, 255, 0.18);
+        transform: translateY(-1px);
+    }
+
+/* Dropdown */
+.navbar-zairo .dropdown-menu-zairo {
+    background-color: #020617;
+    border-color: #1f2937;
+    min-width: 13rem;
+}
+
+    .navbar-zairo .dropdown-menu-zairo .dropdown-item {
+        color: #e5e7eb;
+        padding: 0.45rem 1rem;
+    }
+
+        .navbar-zairo .dropdown-menu-zairo .dropdown-item:hover {
+            background-color: #111827;
+            color: #ffffff;
+        }
+
+.navbar-zairo .dropdown-divider {
+    border-color: #374151;
+}
+
+/* Login / usuario a la derecha */
+.navbar-zairo .login-nav .nav-link,
+.navbar-zairo .login-nav .btn-link {
+    color: #e5e7ff;
+    padding-inline: 0.75rem;
+}
+
+    .navbar-zairo .login-nav .nav-link:hover,
+    .navbar-zairo .login-nav .btn-link:hover {
+        color: #ffffff;
+        background-color: transparent;
+        text-decoration: none;
+    }
+
+
+/* LOGIN ZAIRO */
+
+.auth-wrapper {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem 1rem;
+    background: radial-gradient(circle at top left, #4c1d95 0%, #020617 40%, #000000 100%);
+    overflow: hidden;
+}
+
+.auth-overlay {
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 10% 0%, rgba(236, 72, 153, .08) 0, transparent 55%), radial-gradient(circle at 100% 100%, rgba(56, 189, 248, .12) 0, transparent 55%);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.auth-card {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9), 0 0 0 1px rgba(148, 163, 184, 0.2);
+    backdrop-filter: blur(16px);
+    z-index: 1;
+}
+
+.auth-logo {
+    display: inline-block;
+    font-weight: 800;
+    letter-spacing: .25em;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #e5e7ff;
+    padding-inline: .4rem;
+}
+
+.text-zairo-sub {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.auth-input {
+    background-color: #020617;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+    .auth-input:focus {
+        background-color: #020617;
+        border-color: #8b5cf6;
+        color: #f9fafb;
+        box-shadow: 0 0 0 0.15rem rgba(139, 92, 246, 0.35);
+    }
+
+.btn-zairo {
+    background: linear-gradient(135deg, #6366f1, #22c55e);
+    border: none;
+    color: #0b1120;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.65rem 1.6rem;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+    .btn-zairo:hover {
+        filter: brightness(1.05);
+        box-shadow: 0 14px 35px rgba(34, 197, 94, 0.35);
+        transform: translateY(-1px);
+    }
+
+.link-zairo {
+    color: #a5b4fc;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .link-zairo:hover {
+        color: #c7d2fe;
+        text-decoration: underline;
+    }
+body.auth-page {
+    background-color: #020617;
+}
+/* ============================
+   ADMIN BOARD (Asignaciones)
+   ============================ */
+
+.page-title-zairo {
+    color: #e5e7eb;
+}
+
+.admin-board-wrapper {
+    margin-top: 0.5rem;
+}
+
+.admin-board-header .zairo-pill-badge {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #e5e7eb;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.dot-lime {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, #22c55e 0, #16a34a 60%, #166534 100%);
+}
+
+/* Card de columna */
+.board-card {
+    background: radial-gradient(circle at top left, #111827 0, #020617 60%);
+    border-radius: 1.1rem;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.75);
+}
+
+.board-card-header {
+    background-color: transparent;
+    border-bottom-color: rgba(55, 65, 81, 0.8);
+}
+
+.board-card-body {
+    padding-top: 0.85rem;
+}
+
+/* Avatar con inicial del técnico */
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #6366f1, #22c55e);
+    color: #020617;
+}
+
+/* Día */
+.board-day-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+/* Lista de tickets */
+.board-ticket-list .board-ticket-item {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-color: rgba(31, 41, 55, 0.9);
+    padding: 0.55rem 0.75rem;
+}
+
+.board-ticket-title {
+    font-size: 0.9rem;
+    color: #e5e7eb;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .board-ticket-title:hover {
+        color: #c7d2fe;
+        text-decoration: underline;
+    }
+
+/* Badges de SLA */
+.board-sla-badge {
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    min-width: 4.2rem;
+    text-align: center;
+}
+
+.sla-ok {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+}
+
+.sla-overdue {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #111827;
+}
+
+/* Empty state */
+.empty-state {
+    border-radius: 1rem;
+    border: 1px dashed rgba(148, 163, 184, 0.4);
+    background-color: rgba(15, 23, 42, 0.95);
+}
+
+/* ============================
+   MIS ASIGNACIONES (Técnico)
+   ============================ */
+
+.assignments-wrapper {
+    margin-top: 0.5rem;
+}
+
+.assignments-day-card {
+    background: radial-gradient(circle at top left, #020617 0, #020617 60%);
+    border-radius: 1rem;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.7);
+}
+
+.assignments-day-header {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom-color: rgba(55, 65, 81, 0.9);
+}
+
+.assign-ticket-item {
+    background-color: rgba(15, 23, 42, 0.98);
+    border-color: rgba(31, 41, 55, 0.9);
+    padding: 0.65rem 0.9rem;
+}
+
+    .assign-ticket-item:hover {
+        background-color: rgba(30, 64, 175, 0.4);
+    }
+
+.assign-ticket-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #e5e7eb;
+}
+
+/* ============================
+   DASHBOARD ADMIN
+   ============================ */
+
+.dashboard-header .section-title,
+.dashboard-card-header .section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9ca3af;
+}
+
+.dashboard-card {
+    background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+    border-radius: 1rem;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+}
+
+.dashboard-card-header {
+    background-color: rgba(15, 23, 42, 0.96);
+    border-bottom-color: rgba(55, 65, 81, 0.9);
+    padding: 0.6rem 0.9rem;
+}
+
+/* KPIs */
+.dashboard-kpi-card {
+    background: radial-gradient(circle at top left, #1e293b 0, #020617 60%);
+    border-radius: 1rem;
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.8);
+}
+
+    .dashboard-kpi-card .display-6 {
+        font-size: 2.1rem;
+    }
+
+.kpi-rating {
+    border-left: 3px solid #fbbf24;
+}
+
+.kpi-sla {
+    border-left: 3px solid #22c55e;
+}
+
+.kpi-subtext {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    margin-top: 0.2rem;
+}
+
+/* Tablas dentro de cards */
+.dashboard-table thead tr {
+    background-color: rgba(15, 23, 42, 0.98);
+}
+
+.dashboard-table thead th {
+    border-bottom-color: rgba(55, 65, 81, 0.9);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9ca3af;
+}
+
+.dashboard-table tbody tr {
+    background-color: rgba(15, 23, 42, 0.96);
+}
+
+.dashboard-table tbody td {
+    border-top-color: rgba(31, 41, 55, 0.9);
+    font-size: 0.86rem;
+    color: #e5e7eb;
+}
+
+/* ============================
+   FORMULARIOS ZAIRO
+   ============================ */
+
+.zairo-form-card {
+    background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+    border-radius: 1.2rem;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+}
+
+.form-control-zairo {
+    background-color: #020617;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+    .form-control-zairo:focus {
+        background-color: #020617;
+        border-color: #8b5cf6;
+        color: #f9fafb;
+        box-shadow: 0 0 0 0.15rem rgba(139, 92, 246, 0.35);
+    }
+
+.extra-small {
+    font-size: 0.78rem;
+}
+
+/* Checkboxes sobre fondo oscuro */
+.zairo-form-card .form-check-input {
+    background-color: #020617;
+    border-color: #4b5563;
+}
+
+    .zairo-form-card .form-check-input:checked {
+        background-color: #22c55e;
+        border-color: #22c55e;
+    }
+
+.zairo-form-card .form-check-label {
+    font-size: 0.9rem;
+}
+
+/* Preview imagen evento */
+
+.event-image-preview {
+    border-radius: 0.8rem;
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    padding: 0.5rem;
+    background-color: rgba(15, 23, 42, 0.9);
+}
+
+.event-img-thumb {
+    max-height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* ============================
+   LISTA DE EVENTOS
+   ============================ */
+
+.admin-list-card {
+    background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+    border-radius: 1rem;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+}
+
+.table-events-list tbody tr:hover {
+    background-color: rgba(30, 64, 175, 0.35);
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding-inline: 0.6rem;
+    padding-block: 0.2rem;
+}
+
+.status-active {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+    border: none;
+}
+
+.status-inactive {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: #e5e7eb;
+    border: none;
+}
+
+.event-img-thumb-small {
+    width: 54px;
+    height: 54px;
+    border-radius: 0.6rem;
+    object-fit: cover;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.8);
+}
+
+/* ============================
+   NOTIFICACIONES
+   ============================ */
+
+.notification-filter-bar .btn-zairo {
+    padding-inline: 1rem;
+}
+
+.notification-list .notification-item {
+    background-color: rgba(15, 23, 42, 0.97);
+    border-color: rgba(31, 41, 55, 0.9);
+    padding: 0.75rem 0.9rem;
+}
+
+    .notification-list .notification-item:hover {
+        background-color: rgba(30, 64, 175, 0.4);
+    }
+
+.badge-notification {
+    font-size: 0.7rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.badge-pending {
+    background: linear-gradient(135deg, #facc15, #fb923c);
+    color: #171717;
+}
+
+.badge-done {
+    background: linear-gradient(135deg, #4b5563, #6b7280);
+    color: #e5e7eb;
+}
+
+.notification-message {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+}
+
+.notification-meta {
+    font-size: 0.78rem;
+}
+
+.notification-link {
+    color: #a5b4fc;
+    text-decoration: none;
+}
+
+.notification-link:hover {
+    color: #c7d2fe;
+    text-decoration: underline;
+}
+
+/* SLA helper */
+.extra-small {
+    font-size: 0.78rem;
+}
+
+/* ============================
+   ASIGNACIÓN DE TICKETS
+   ============================ */
+
+.assign-ticket-summary {
+    margin-bottom: 1rem;
+}
+
+.load-pill {
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    background-color: rgba(31, 41, 55, 0.9);
+    color: #e5e7eb;
+}
+
+.badge-compatible {
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+}
+
+.badge-not-compatible {
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: #e5e7eb;
+}
+
+/* ============================
+   DETALLE DE TICKETS
+   ============================ */
+
+.ticket-meta-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+}
+
+.ticket-meta-value {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+}
+
+.ticket-description {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    white-space: pre-line;
+}
+
+.sla-pill {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.sla-ok {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+}
+
+.sla-ko {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #fef2f2;
+}
+
+.sla-na {
+    background-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.attachment-pill {
+    background-color: #111827;
+    color: #a5b4fc;
+    text-decoration: none;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+}
+
+.attachment-pill:hover {
+    background-color: #1f2937;
+    color: #c7d2fe;
+}
+
+/* Rating */
+.rating-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.rating-score {
+    font-weight: 600;
+    color: #fde68a;
+    font-size: 0.9rem;
+}
+
+.rating-stars {
+    color: #facc15;
+    font-size: 0.9rem;
+}
+
+/* ============================
+   DETALLE DE TICKETS
+   ============================ */
+
+.ticket-meta-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+}
+
+.ticket-meta-value {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+}
+
+.ticket-description {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    white-space: pre-line;
+}
+
+.sla-pill {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.sla-ok {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+}
+
+.sla-ko {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #fef2f2;
+}
+
+.sla-na {
+    background-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.attachment-pill {
+    background-color: #111827;
+    color: #a5b4fc;
+    text-decoration: none;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+}
+
+    .attachment-pill:hover {
+        background-color: #1f2937;
+        color: #c7d2fe;
+    }
+
+/* Rating */
+.rating-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.rating-score {
+    font-weight: 600;
+    color: #fde68a;
+    font-size: 0.9rem;
+}
+
+.rating-stars {
+    color: #facc15;
+    font-size: 0.9rem;
+}
+
+/* SLA restante en listado de tickets */
+.sla-remaining-pill {
+    display: inline-block;
+    min-width: 70px;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    text-align: center;
+}
+
+.sla-on-time {
+    background-color: rgba(22, 163, 74, 0.18);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.sla-late {
+    background-color: rgba(220, 38, 38, 0.18);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.6);
+}
+
+/* Estados visuales de Tier */
+.tier-open {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    color: #022c22;
+}
+
+.tier-closed {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+.tier-soldout {
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    color: #fef2f2;
+}
+
+.zairo-role-check .form-check-input {
+    cursor: pointer;
+}
+
+.zairo-role-check .form-check-label {
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Altura completa y layout base */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* FONDO GLOBAL ZAIRO */
+    background: radial-gradient(circle at top left, #4c1d95 0%, #111827 40%, #020617 100%);
+    color: #e5e7eb;
+}
+
+    /* El contenedor principal se expande y deja espacio al footer */
+    body > .container {
+        flex: 1 0 auto;
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+/* Footer oscuro integrado */
+footer {
+    flex-shrink: 0;
+    background: rgba(2, 6, 23, 0.95);
+    border-top: 1px solid rgba(148, 163, 184, 0.28);
+    color: #9ca3af;
+}
+
+/* Focus de formularios / botones */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #6366f1;
+    outline: none;
+}
+
+/* Tarjetas genéricas oscuras */
+.card {
+    background: rgba(15, 23, 42, 0.96);
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    backdrop-filter: blur(8px);
+}
+
+/* Tablas en modo dashboard */
+.dashboard-table thead tr {
+    background-color: rgba(15, 23, 42, 0.9);
+}
+
+.dashboard-table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #9ca3af;
+    border-bottom-color: rgba(55, 65, 81, 0.9);
+}
+
+.dashboard-table tbody td {
+    border-color: rgba(31, 41, 55, 0.85);
+}
+
+/* Texto pequeñito extra */
+.extra-small {
+    font-size: 0.75rem;
+}
+
+/* ===== FOOTER ZAIRO ===== */
+
+.zairo-footer {
+    flex-shrink: 0;
+    background: radial-gradient(circle at bottom right, #020617 0%, #020617 40%, #020617 100%);
+    border-top: 1px solid rgba(148, 163, 184, 0.28);
+    color: #9ca3af;
+}
+
+    .zairo-footer .footer-brand {
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #e5e7eb;
+    }
+
+    .zairo-footer .footer-sub {
+        color: #9ca3af;
+    }
+
+    .zairo-footer .footer-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        padding: 0 0.4rem;
+    }
+
+        .zairo-footer .footer-links a:hover {
+            color: #f9fafb;
+            text-decoration: underline;
+        }
+
+/* Puntito verde opcional si quieres usarlo luego */
+.dot-lime {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #22c55e;
+}
+
+/* === Ajustes compactos para eventos del Home === */
+
+.event-card.compact .card-body {
+    padding: 0.75rem 0.85rem 0.9rem;
+}
+
+.event-card-image-wrapper.small {
+    height: 130px;
+    overflow: hidden;
+    border-radius: 0.9rem 0.9rem 0 0;
+}
+
+    .event-card-image-wrapper.small .event-card-tag {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.45rem;
+    }
+
+.tier-row.compact {
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.5rem;
+    background-color: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+    .tier-row.compact + .tier-row.compact {
+        margin-top: 0.25rem;
+    }
+
+.tier-row .tier-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+/* Badges de estado mini */
+.badge-status {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 999px;
+}
+
+.badge-status-ok {
+    background: rgba(34, 197, 94, 0.18);
+    color: #bbf7d0;
+}
+
+.badge-status-muted {
+    background: rgba(148, 163, 184, 0.18);
+    color: #cbd5f5;
+}
+
+.badge-status-dark {
+    background: rgba(15, 23, 42, 0.85);
+    color: #e5e7eb;
+}
+
+/* Botón ultra pequeño */
+.btn-xxs {
+    padding: 0.15rem 0.55rem;
+    font-size: 0.7rem;
+    border-radius: 999px;
+    line-height: 1.1;
+}

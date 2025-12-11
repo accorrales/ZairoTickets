@@ -1,0 +1,69 @@
+﻿@page
+@model Zairo.Web.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    ViewData["BodyClass"] = "auth-page";  // importante
+}
+
+<div class="auth-wrapper">
+    <div class="auth-overlay"></div>
+
+    <div class="auth-card card border-0 shadow-lg">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <span class="auth-logo">ZAIRO</span>
+                <div class="text-zairo-sub">Panel de soporte y eventos</div>
+            </div>
+
+            <h2 class="h5 text-center mb-3 text-light">@ViewData["Title"]</h2>
+            <p class="text-muted text-center mb-4">
+                Ingresa con tu cuenta para gestionar tickets, eventos y asignaciones.
+            </p>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label text-light"></label>
+                    <input asp-for="Input.Email" class="form-control auth-input"
+                           autocomplete="username" aria-required="true" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label text-light"></label>
+                    <input asp-for="Input.Password" class="form-control auth-input"
+                           autocomplete="current-password" aria-required="true" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label text-light" asp-for="Input.RememberMe"></label>
+                    </div>
+
+                    <a id="forgot-password" asp-page="./ForgotPassword" class="link-zairo">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <button id="login-submit" type="submit"
+                        class="btn btn-zairo w-100 mb-3">
+                    Iniciar sesión
+                </button>
+
+                <div class="text-center">
+                    <span class="text-muted small">¿No tienes cuenta?</span>
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="link-zairo">
+                        Regístrate
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

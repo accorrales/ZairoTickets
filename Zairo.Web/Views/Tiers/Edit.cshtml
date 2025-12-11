@@ -1,0 +1,154 @@
+﻿@model Zairo.Application.DTOs.Events.TierFormDto
+@using Zairo.Application.Entities.Events
+
+@{
+    ViewData["Title"] = "Editar tier";
+    var eventoId = Model.EventoId;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Editar tier de entradas
+        </h1>
+        <p class="text-muted small mb-0">
+            Ajusta precio, cupo, estado o ventana de venta para este tier del evento.
+        </p>
+    </div>
+
+    <div>
+        <a class="btn btn-sm btn-outline-light"
+           asp-action="Index"
+           asp-route-eventoId="@eventoId">
+            ← Volver a Tiers
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card zairo-form-card">
+            <div class="card-body p-4 p-md-4">
+                <h2 class="h5 text-light mb-3">Información del tier</h2>
+                <p class="text-muted extra-small mb-4">
+                    Ten en cuenta que los boletos vendidos se reflejan según las ventas del sistema
+                    y no pueden modificarse manualmente.
+                </p>
+
+                <form method="post" asp-action="Edit">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="EventoId" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <!-- Nombre -->
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label text-light"></label>
+                        <input class="form-control form-control-zairo" asp-for="Nombre" />
+                        <span asp-validation-for="Nombre" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Precio / Cupo / Vendidos / Orden -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-md-4">
+                            <label asp-for="Precio" class="form-label text-light"></label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">₡</span>
+                                <input class="form-control form-control-zairo"
+                                       asp-for="Precio"
+                                       type="number"
+                                       step="0.01"
+                                       min="0" />
+                            </div>
+                            <span asp-validation-for="Precio" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Cupo" class="form-label text-light"></label>
+                            <input class="form-control form-control-zairo"
+                                   asp-for="Cupo"
+                                   type="number"
+                                   min="1" />
+                            <span asp-validation-for="Cupo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label text-light">Vendidos</label>
+                            <input class="form-control form-control-zairo"
+                                   value="@Model.Vendidos"
+                                   disabled />
+                            <small class="text-muted extra-small d-block mt-1">
+                                Se basa en las ventas reales.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Orden" class="form-label text-light"></label>
+                            <input class="form-control form-control-zairo"
+                                   asp-for="Orden"
+                                   type="number"
+                                   min="1" />
+                            <span asp-validation-for="Orden" class="text-danger small"></span>
+                            <small class="text-muted extra-small">
+                                Orden de aparición en el listado.
+                            </small>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label asp-for="Estado" class="form-label text-light"></label>
+                            <select class="form-select form-control-zairo"
+                                    asp-for="Estado"
+                                    asp-items="Html.GetEnumSelectList<TierEstado>()">
+                            </select>
+                            <span asp-validation-for="Estado" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Ventana de venta -->
+                    <div class="mt-2">
+                        <h3 class="h6 text-light mb-1">Ventana de venta (opcional)</h3>
+                        <p class="text-muted extra-small mb-3">
+                            Puedes limitar desde cuándo y hasta cuándo se vende este tier.
+                        </p>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-light">Abrir</label>
+                                <input class="form-control form-control-zairo"
+                                       asp-for="AbreLocal"
+                                       type="datetime-local" />
+                                <span asp-validation-for="AbreLocal" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-light">Cerrar</label>
+                                <input class="form-control form-control-zairo"
+                                       asp-for="CierraLocal"
+                                       type="datetime-local" />
+                                <span asp-validation-for="CierraLocal" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a class="btn btn-outline-secondary btn-sm"
+                           asp-action="Index"
+                           asp-route-eventoId="@eventoId">
+                            Cancelar
+                        </a>
+                        <button class="btn btn-zairo" type="submit">
+                            Guardar cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

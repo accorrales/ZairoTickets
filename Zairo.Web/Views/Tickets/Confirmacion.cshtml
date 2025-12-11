@@ -1,0 +1,71 @@
+﻿@model Zairo.Web.ViewModels.Tickets.ConfirmacionCompraVm
+
+@{
+    ViewData["Title"] = "Compra confirmada";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card zairo-form-card text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center"
+                         style="width:56px;height:56px;background:rgba(34,197,94,.12);">
+                        <span class="fs-3 text-success">✔</span>
+                    </div>
+                </div>
+
+                <h1 class="h5 text-light mb-1">
+                    ¡Compra confirmada!
+                </h1>
+                <p class="text-muted extra-small mb-3">
+                    Tu compra fue registrada correctamente. Próximamente
+                    aquí integraremos el pago real y el envío del código QR.
+                </p>
+
+                <div class="mb-3 p-3 rounded-3 bg-zairo-soft text-start">
+                    <div class="extra-small text-muted text-uppercase mb-1">
+                        Evento
+                    </div>
+                    <div class="fw-semibold text-light">
+                        @Model.EventoNombre
+                    </div>
+                    <div class="extra-small text-muted mb-2">
+                        @Model.EventoFecha.ToLocalTime():g
+                    </div>
+
+                    <div class="d-flex justify-content-between extra-small text-muted mb-1">
+                        <span>Tier</span>
+                        <span class="text-light fw-semibold">
+                            @Model.TierNombre
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between extra-small text-muted mb-1">
+                        <span>Cantidad</span>
+                        <span class="text-light">
+                            @Model.Cantidad
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between extra-small text-muted">
+                        <span>Total (simulado)</span>
+                        <span class="text-light fw-semibold">
+                            ₡@Model.Total.ToString("N0")
+                        </span>
+                    </div>
+                </div>
+
+                <a asp-action="MisEntradas"
+                   class="btn btn-zairo w-100 mb-2">
+                    Ver mis entradas
+                </a>
+
+                <a asp-controller="Home" asp-action="Index"
+                   class="btn btn-outline-secondary w-100 extra-small">
+                    Volver al inicio
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,149 @@
+﻿@model Zairo.Web.ViewModels.Tickets.ComprarTicketVm
+
+@{
+    ViewData["Title"] = "Comprar entrada";
+    var disponible = Model.Disponible && !Model.SoldOut;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card zairo-form-card">
+            <div class="card-body">
+                <h1 class="h5 mb-1 text-light">
+                    Comprar entrada
+                </h1>
+                <p class="text-muted extra-small mb-3">
+                    Revisa los detalles del evento y selecciona la cantidad a comprar.
+                </p>
+
+                <div class="mb-3 p-2 rounded-3 bg-zairo-soft">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <div>
+                            <div class="extra-small text-muted text-uppercase mb-1">
+                                Evento
+                            </div>
+                            <div class="fw-semibold text-light">@Model.EventoNombre</div>
+                            <div class="extra-small text-muted">
+                                @Model.EventoFecha.ToLocalTime():g
+                            </div>
+                        </div>
+                        <span class="badge bg-zairo">
+                            @Model.TierNombre
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between extra-small text-muted">
+                        <span>
+                            Cupo: @Model.Vendidos / @Model.Cupo vendidos
+                        </span>
+                        <span>
+                            Precio: <strong class="text-light">
+                                ₡@Model.Precio.ToString("N0")
+                            </strong>
+                        </span>
+                    </div>
+                </div>
+
+                @if (!disponible)
+                {
+                    <div class="alert alert-warning extra-small mb-3">
+                        Este tier ya no está disponible. Es posible que se haya agotado
+                        o que el evento haya iniciado.
+                    </div>
+                }
+
+                <form asp-action="Comprar" method="post" class="mt-2">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="TierId" />
+                    <input type="hidden" asp-for="EventoNombre" />
+                    <input type="hidden" asp-for="EventoFecha" />
+                    <input type="hidden" asp-for="TierNombre" />
+                    <input type="hidden" asp-for="Precio" />
+                    <input type="hidden" asp-for="Cupo" />
+                    <input type="hidden" asp-for="Vendidos" />
+                    <input type="hidden" asp-for="Disponible" />
+                    <input type="hidden" asp-for="SoldOut" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cantidad" class="form-label extra-small">
+                            Cantidad de entradas
+                        </label>
+
+                        @* versión habilitada / deshabilitada *@
+                        @if (disponible)
+                        {
+                            <input asp-for="Cantidad"
+                                   type="number"
+                                   min="1"
+                                   max="10"
+                                   class="form-control" />
+                        }
+                        else
+                        {
+                            <input asp-for="Cantidad"
+                                   type="number"
+                                   min="1"
+                                   max="10"
+                                   class="form-control"
+                                   disabled />
+                        }
+
+                        <span asp-validation-for="Cantidad" class="text-danger"></span>
+                        <div class="extra-small text-muted mt-1">
+                            Máximo 10 entradas por compra.
+                        </div>
+                    </div>
+
+                    <div class="mb-3 d-flex justify-content-between extra-small text-muted">
+                        <span>Total estimado:</span>
+                        <span class="fw-semibold text-light" id="totalEstimadoLabel">
+                            ₡@(Model.Precio * (Model.Cantidad <= 0 ? 1 : Model.Cantidad)).ToString("N0")
+                        </span>
+                    </div>
+
+                    @* Botón confirmado habilitado / deshabilitado *@
+                    @if (disponible)
+                    {
+                        <button type="submit" class="btn btn-zairo w-100">
+                            Confirmar compra
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-zairo w-100" disabled>
+                            Confirmar compra
+                        </button>
+                    }
+
+                    <a asp-controller="Home" asp-action="Index"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Volver al inicio
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const cantidadInput = document.getElementById("@Html.IdFor(m => m.Cantidad)");
+            const totalLabel = document.getElementById("totalEstimadoLabel");
+            const precio = @Model.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+            if (cantidadInput && totalLabel) {
+                cantidadInput.addEventListener("input", function () {
+                    let cantidad = parseInt(this.value);
+                    if (isNaN(cantidad) || cantidad < 1) cantidad = 1;
+                    const total = precio * cantidad;
+                    totalLabel.textContent = "₡" + total.toLocaleString("es-CR");
+                });
+            }
+        })();
+    </script>
+}

@@ -1,0 +1,111 @@
+﻿@model Zairo.Application.DTOs.Support.SupportTicketCreateDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Zairo.Application.Entities.Support
+
+@{
+    ViewData["Title"] = "Nuevo ticket";
+    var catItems = (IEnumerable<SelectListItem>)ViewBag.Categories;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Nuevo ticket de soporte
+        </h1>
+        <p class="text-muted small mb-0">
+            Cuéntanos qué está pasando para que el equipo de soporte pueda ayudarte lo más rápido posible.
+        </p>
+    </div>
+
+    <div>
+        <a class="btn btn-sm btn-outline-light" asp-action="Index">
+            ← Mis tickets
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card zairo-form-card">
+            <div class="card-body p-4 p-md-4">
+                <h2 class="h5 text-light mb-3">Detalles del ticket</h2>
+                <p class="text-muted extra-small mb-4">
+                    Mientras más claro seas en el título y la descripción, más fácil será para el técnico entender y resolver tu caso.
+                </p>
+
+                <form method="post" asp-action="Create">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <!-- Título -->
+                    <div class="mb-3">
+                        <label asp-for="Titulo" class="form-label text-light"></label>
+                        <input class="form-control form-control-zairo" asp-for="Titulo" />
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Descripción -->
+                    <div class="mb-3">
+                        <label asp-for="Descripcion" class="form-label text-light"></label>
+                        <textarea class="form-control form-control-zairo"
+                                  asp-for="Descripcion"
+                                  rows="5"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                        <small class="text-muted extra-small d-block mt-1">
+                            Incluye pasos para reproducir el problema, mensajes de error, contexto, etc.
+                        </small>
+                    </div>
+
+                    <!-- Categoría -->
+                    <div class="mb-3">
+                        <label asp-for="CategoriaId" class="form-label text-light">Categoría</label>
+                        <select class="form-select form-control-zairo"
+                                asp-for="CategoriaId"
+                                asp-items="catItems">
+                        </select>
+                        <span asp-validation-for="CategoriaId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Prioridad -->
+                    <div class="mb-3">
+                        <label asp-for="Prioridad" class="form-label text-light"></label>
+                        <select class="form-select form-control-zairo"
+                                asp-for="Prioridad"
+                                asp-items="Html.GetEnumSelectList<SupportTicketPriority>()">
+                        </select>
+                        <span asp-validation-for="Prioridad" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Adjuntos -->
+                    <div class="mb-3">
+                        <label class="form-label text-light">
+                            Adjuntos (URLs, una por línea)
+                        </label>
+                        <textarea class="form-control form-control-zairo"
+                                  name="adjuntosMultiline"
+                                  rows="3"
+                                  placeholder="https://.../captura1.png&#10;https://.../evidencia.jpg"></textarea>
+                        <small class="text-muted extra-small d-block mt-1">
+                            Puedes pegar enlaces a capturas de pantalla, videos o documentos (Drive, OneDrive, etc.).
+                        </small>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Index">
+                            Cancelar
+                        </a>
+                        <button class="btn btn-zairo" type="submit">
+                            Crear ticket
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

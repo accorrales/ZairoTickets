@@ -1,0 +1,96 @@
+﻿@using Zairo.Web.ViewModels.Users
+@model AdminUserEditRolesVm
+
+@{
+    ViewData["Title"] = "Editar roles de usuario";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Editar roles de usuario
+        </h1>
+        <p class="text-muted small mb-0">
+            Ajusta los permisos del usuario dentro del panel de administración y módulos de soporte.
+        </p>
+    </div>
+
+    <div class="text-end">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            ID: @Model.Id
+        </span>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card zairo-form-card">
+            <div class="card-body p-4 p-md-4">
+
+                <h2 class="h5 text-light mb-3">Datos del usuario</h2>
+
+                <!-- Info básica -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light">Email</label>
+                        <input class="form-control form-control-zairo"
+                               value="@Model.Email"
+                               readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light">Usuario</label>
+                        <input class="form-control form-control-zairo"
+                               value="@Model.UserName"
+                               readonly />
+                    </div>
+                </div>
+
+                <hr class="my-3" />
+
+                <!-- Formulario de roles -->
+                <form asp-action="EditRoles" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <h3 class="h6 text-light mb-2">Roles asignados</h3>
+                    <p class="text-muted extra-small mb-3">
+                        Marca o desmarca los roles que correspondan. Los cambios impactan en el acceso a módulos
+                        como Dashboard, Asignaciones, Tickets, etc.
+                    </p>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            @for (int i = 0; i < Model.Roles.Count; i++)
+                            {
+                                <div class="col-md-3 col-sm-6 mb-2">
+                                    <div class="form-check zairo-role-check">
+                                        <input asp-for="Roles[i].Selected"
+                                               class="form-check-input" />
+                                        <input type="hidden" asp-for="Roles[i].Name" />
+                                        <label class="form-check-label text-light">
+                                            @Model.Roles[i].Name
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <span asp-validation-for="Roles" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                            Volver
+                        </a>
+                        <button type="submit" class="btn btn-zairo">
+                            Guardar cambios
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

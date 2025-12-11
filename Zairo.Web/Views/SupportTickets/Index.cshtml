@@ -1,0 +1,127 @@
+﻿@model List<Zairo.Application.DTOs.Support.SupportTicketListDto>
+@using Zairo.Application.Entities.Support
+
+@{
+    ViewData["Title"] = "Mis tickets";
+
+    var total = Model?.Count ?? 0;
+    var abiertos = Model?.Count(t => t.Estado != SupportTicketStatus.Cerrado) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">
+            Mis tickets
+        </h1>
+        <p class="text-muted small mb-0">
+            Aquí ves el estado de todas tus solicitudes de soporte dentro de ZAIRO.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @abiertos abiertos · @total total
+        </span>
+
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Nuevo ticket
+        </a>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty-state text-center py-5">
+        <p class="h5 text-muted mb-1">No has creado tickets aún.</p>
+        <p class="text-muted small mb-3">
+            Si tienes algún problema con tus eventos o tu cuenta, puedes crear un ticket de soporte.
+        </p>
+        <a class="btn btn-zairo btn-sm" asp-action="Create">
+            Crear primer ticket
+        </a>
+    </div>
+}
+else
+{
+    <div class="card admin-list-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Categoría</th>
+                            <th class="text-center">Prioridad</th>
+                            <th class="text-center">Estado</th>
+                            <th>Creado</th>
+                            <th>Deadline SLA</th>
+                            <th class="text-center">Restante</th>
+                            <th class="text-end" style="width:140px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.OrderByDescending(x => x.FechaCreacion))
+                        {
+                            var overdue = t.SlaResolucionDeadline < DateTimeOffset.UtcNow;
+
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">@t.Titulo</div>
+                                    <div class="extra-small text-muted">
+                                        ID: @t.Id
+                                    </div>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="extra-small">
+                                        @t.CategoriaNombre
+                                    </span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge bg-secondary bg-opacity-75 extra-small">
+                                        @t.Prioridad
+                                    </span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="badge status-badge @(t.Estado == SupportTicketStatus.Cerrado ? "status-active" : "status-inactive")">
+                                        @t.Estado
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="extra-small text-muted d-block">
+                                        @t.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy")
+                                    </span>
+                                    <span class="extra-small">
+                                        @t.FechaCreacion.ToLocalTime().ToString("HH\\:mm")
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="extra-small text-muted d-block">
+                                        @t.SlaResolucionDeadline.ToLocalTime().ToString("dd/MM/yyyy")
+                                    </span>
+                                    <span class="extra-small">
+                                        @t.SlaResolucionDeadline.ToLocalTime().ToString("HH\\:mm")
+                                    </span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="sla-remaining-pill @(overdue ? "sla-late" : "sla-on-time")">
+                                        @t.TiempoRestante
+                                    </span>
+                                </td>
+                                <td class="align-middle text-end">
+                                    <a class="btn btn-outline-light btn-sm"
+                                       asp-action="Details"
+                                       asp-route-id="@t.Id">
+                                        Detalles
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

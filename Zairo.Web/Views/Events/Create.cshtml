@@ -1,0 +1,166 @@
+﻿@model Zairo.Application.DTOs.Events.EventoFormDto
+
+@{
+    ViewData["Title"] = "Crear evento";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">Crear evento</h1>
+        <p class="text-muted small mb-0">
+            Define los datos principales del próximo ZAIRO: nombre, fechas, aforo y tipo de público.
+        </p>
+    </div>
+
+    <div>
+        <a class="btn btn-sm btn-outline-light" asp-action="Index">
+            Volver al listado
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card zairo-form-card">
+            <div class="card-body p-4 p-md-4">
+                <h2 class="h5 text-light mb-3">Datos del evento</h2>
+                <p class="text-muted extra-small mb-4">
+                    Estos datos se utilizarán tanto para la parte interna como para la página pública del evento.
+                </p>
+
+                <form method="post" asp-action="Create">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <!-- Nombre y slug -->
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <div class="mb-2">
+                                <label asp-for="Nombre" class="form-label text-light"></label>
+                                <input class="form-control form-control-zairo" asp-for="Nombre" />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="mb-2">
+                                <label asp-for="Slug" class="form-label text-light"></label>
+                                <input class="form-control form-control-zairo" asp-for="Slug" />
+                                <small class="text-muted extra-small d-block">
+                                    Ej: <code>zairo-experience-2025</code>
+                                </small>
+                                <span asp-validation-for="Slug" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fechas -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <label class="form-label text-light" for="FechaInicioLocal">Inicio</label>
+                                <input class="form-control form-control-zairo" asp-for="FechaInicioLocal" type="datetime-local" />
+                                <span asp-validation-for="FechaInicioLocal" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <label class="form-label text-light" for="FechaFinLocal">Fin</label>
+                                <input class="form-control form-control-zairo" asp-for="FechaFinLocal" type="datetime-local" />
+                                <span asp-validation-for="FechaFinLocal" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ubicaciones -->
+                    <div class="mt-3">
+                        <h3 class="h6 text-light mb-2">Ubicación</h3>
+                        <div class="mb-2">
+                            <label asp-for="UbicacionPublica" class="form-label text-light"></label>
+                            <input class="form-control form-control-zairo" asp-for="UbicacionPublica" />
+                            <small class="text-muted extra-small">
+                                Texto visible para el público (ej. “Naranjo, Alajuela · Ubicación secreta”).
+                            </small>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="UbicacionSecreta" class="form-label text-light"></label>
+                            <input class="form-control form-control-zairo" asp-for="UbicacionSecreta" />
+                            <small class="text-muted extra-small">
+                                Información interna o ubicación detallada (se puede mostrar solo a compradores).
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Aforo y flags -->
+                    <div class="row g-3 mt-3">
+                        <div class="col-md-4">
+                            <div class="mb-2">
+                                <label asp-for="Aforo" class="form-label text-light"></label>
+                                <input class="form-control form-control-zairo" asp-for="Aforo" type="number" min="1" />
+                                <span asp-validation-for="Aforo" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="row gy-2 mt-md-4">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" asp-for="Es18Mas" />
+                                        <label class="form-check-label text-light" asp-for="Es18Mas">
+                                            Es 18+
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" asp-for="EsU18" />
+                                        <label class="form-check-label text-light" asp-for="EsU18">
+                                            Es U18
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" asp-for="Activo" />
+                                        <label class="form-check-label text-light" asp-for="Activo">
+                                            Activo
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Imagen -->
+                    <div class="mt-3">
+                        <h3 class="h6 text-light mb-2">Imagen del evento</h3>
+                        <div class="mb-2">
+                            <label asp-for="ImagenUrl" class="form-label text-light"></label>
+                            <input class="form-control form-control-zairo" asp-for="ImagenUrl" placeholder="https://.../imagen.jpg" />
+                            <small class="text-muted extra-small d-block">
+                                Usa una URL válida (banner principal del evento).
+                            </small>
+                            <span asp-validation-for="ImagenUrl" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Index">
+                            Cancelar
+                        </a>
+                        <button class="btn btn-zairo" type="submit">
+                            Guardar evento
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

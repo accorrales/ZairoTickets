@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zairo.Application", "Zairo.Application\Zairo.Application.csproj", "{443C070F-6D56-43E9-AC3D-34D50DD26B0C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zairo.Infrastructure", "Zairo.Infrastructure\Zairo.Infrastructure.csproj", "{16A7F052-5FBE-4802-90B7-F508E1EBEF06}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zairo.Web", "Zairo.Web\Zairo.Web.csproj", "{F5D25E25-6A98-4745-B6EA-3EC956172370}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{443C070F-6D56-43E9-AC3D-34D50DD26B0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{443C070F-6D56-43E9-AC3D-34D50DD26B0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{443C070F-6D56-43E9-AC3D-34D50DD26B0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{443C070F-6D56-43E9-AC3D-34D50DD26B0C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16A7F052-5FBE-4802-90B7-F508E1EBEF06}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16A7F052-5FBE-4802-90B7-F508E1EBEF06}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16A7F052-5FBE-4802-90B7-F508E1EBEF06}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16A7F052-5FBE-4802-90B7-F508E1EBEF06}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5D25E25-6A98-4745-B6EA-3EC956172370}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5D25E25-6A98-4745-B6EA-3EC956172370}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5D25E25-6A98-4745-B6EA-3EC956172370}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5D25E25-6A98-4745-B6EA-3EC956172370}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {335AED15-2E51-430C-AA8C-A8530A5FCE22}
+	EndGlobalSection
+EndGlobal

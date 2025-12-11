@@ -1,0 +1,65 @@
+﻿@page
+@model Zairo.Web.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Registrarse";
+    ViewData["BodyClass"] = "auth-page";  // full-screen como el login
+}
+
+<div class="auth-wrapper">
+    <div class="auth-overlay"></div>
+
+    <div class="auth-card card border-0 shadow-lg">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <span class="auth-logo">ZAIRO</span>
+                <div class="text-zairo-sub">Crea tu cuenta para ZAIRO</div>
+            </div>
+
+            <h2 class="h5 text-center mb-3 text-light">@ViewData["Title"]</h2>
+            <p class="text-muted text-center mb-4">
+                Regístrate para poder crear tickets, ver eventos y recibir notificaciones.
+            </p>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label text-light"></label>
+                    <input asp-for="Input.Email" class="form-control auth-input"
+                           autocomplete="email" aria-required="true" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label text-light"></label>
+                    <input asp-for="Input.Password" class="form-control auth-input"
+                           autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.ConfirmPassword" class="form-label text-light"></label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control auth-input"
+                           autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit"
+                        class="btn btn-zairo w-100 mb-3">
+                    Crear cuenta
+                </button>
+
+                <div class="text-center">
+                    <span class="text-muted small">¿Ya tienes cuenta?</span>
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="link-zairo">
+                        Inicia sesión
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

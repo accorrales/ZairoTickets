@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Zairo.Application.Entities.Support;
+
+public class SupportTag
+{
+    public Guid Id { get; set; }
+    public string Nombre { get; set; } = default!;
+
+    public ICollection<SupportCategory> Categories { get; set; } = new List<SupportCategory>();
+}
+

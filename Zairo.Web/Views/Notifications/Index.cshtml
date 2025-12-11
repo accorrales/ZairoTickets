@@ -1,0 +1,109 @@
+﻿@model List<Zairo.Application.DTOs.Support.NotificationDto>
+@using Zairo.Application.Entities.Support
+
+@{
+    ViewData["Title"] = "Notificaciones";
+    var onlyPending = (bool)(ViewBag.OnlyPending ?? true);
+
+    var total = Model?.Count ?? 0;
+    var pendientes = Model?.Count(n => n.Estado == NotificationState.Pendiente) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1 page-title-zairo">Notificaciones</h1>
+        <p class="text-muted small mb-0">
+            Actividad reciente de tu cuenta: logins, tickets y otras acciones del sistema.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge zairo-pill-badge">
+            <span class="dot-lime me-1"></span>
+            @pendientes pendiente@(pendientes == 1 ? "" : "s") · @total total
+        </span>
+    </div>
+</div>
+
+<partial name="~/Views/Shared/_Alerts.cshtml" />
+
+<div class="notification-filter-bar mb-3 d-flex flex-wrap align-items-center gap-2">
+    <div class="btn-group btn-group-sm" role="group">
+        <a class="btn @(onlyPending ? "btn-zairo" : "btn-outline-light")"
+           asp-action="Index" asp-route-pending="true">
+            Pendientes
+        </a>
+        <a class="btn @(!onlyPending ? "btn-zairo" : "btn-outline-light")"
+           asp-action="Index" asp-route-pending="false">
+            Todas
+        </a>
+    </div>
+
+    @if (onlyPending && Model.Any())
+    {
+        <form method="post" asp-action="MarkAll" class="d-inline ms-sm-2 mt-2 mt-sm-0">
+            @Html.AntiForgeryToken()
+            <button class="btn btn-sm btn-outline-success">
+                Marcar todas como atendidas
+            </button>
+        </form>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center py-5">
+        <p class="h5 text-muted mb-1">No hay notificaciones.</p>
+        <p class="text-muted small mb-0">
+            Aquí aparecerán los avisos de inicio de sesión, tickets y otras acciones.
+        </p>
+    </div>
+}
+else
+{
+    <div class="card admin-list-card">
+        <div class="card-body p-0">
+            <div class="list-group notification-list">
+                @foreach (var n in Model)
+                {
+                    var isPending = n.Estado == NotificationState.Pendiente;
+
+                    <div class="list-group-item notification-item d-flex justify-content-between align-items-start">
+                        <div class="me-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="badge badge-notification @(isPending ? "badge-pending" : "badge-done")">
+                                    @n.Tipo
+                                </span>
+                                <span class="notification-meta small text-muted">
+                                    @n.Fecha.ToLocalTime():g · @n.Estado
+                                </span>
+                            </div>
+
+                            <div class="notification-message">
+                                @n.Mensaje
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(n.Link))
+                            {
+                                <a class="notification-link small" href="@n.Link">
+                                    Ver detalle
+                                </a>
+                            }
+                        </div>
+
+                        @if (isPending)
+                        {
+                            <form method="post" asp-action="Mark" class="ms-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@n.Id" />
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    Marcar atendida
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
